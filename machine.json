@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sdk": "1.6",
+  "sdk": "^2.0",
   "kind": "synth",
   "description": "Halcyon Wander: hold a key and Halcyon's soft tones wander in a scale of their own, after Mutable Instruments' Marbles.",
   "presetDefaults": {

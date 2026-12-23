@@ -1,6 +1,6 @@
 #include "core.h"
 #include "halcyon_engine.h"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 
 // Halcyon Wander: Wander's line (journey.h) playing Halcyon's tones. Hold a key
 // and it plays a line of its own in the chosen scale, from the key you hold,

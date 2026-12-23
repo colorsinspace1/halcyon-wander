@@ -1,6 +1,6 @@
 #include "halcyon_core.h"
 #include "sine_table.h"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 
 // Halcyon: soft ambient tones after Aphex Twin's Rhubarb and Eno's An Ending (Ascent).
 // Page 1:

@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 
 namespace hwtone {
 // One full turn of sine in 512 steps plus a guard entry, Q15.
