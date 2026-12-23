@@ -25,14 +25,14 @@ inline void display_reset(DisplayState& state) {
     state.header.reset();
 }
 
-inline void display(DisplayState& state, const Input& input, Frame& frame) {
-    const journey::Controls c = journey::controls(input.slots);
+inline void display(DisplayState& state, const opxy::SynthScreenInput& input, Frame& frame) {
+    const journey::Controls c = journey::controls(input.slots().data());
 
     // The header: Sound, Rate, Chance, Scale; page 2 Deja vu, Length, Spread, Jitter.
     const char* const titles[8] = {"Sound", "Rate", "Chance", "Scale", "Deja vu", "Length", "Spread", "Jitter"};
     const char* const scales[8] = {"min", "dor", "harm", "phry", "lyd", "maj", "Mpen", "mpen"};
     char values[8][header_capacity] = {};
-    for (u32 i = 0; i < 8; ++i) header_amount(values[i], header_capacity, input.slots[i]);
+    for (u32 i = 0; i < 8; ++i) header_amount(values[i], header_capacity, input.slots()[i]);
     const char* const tones[journey::tone_count] = {"CIS01", "CIS02", "CIS03", "CIS04", "CIS05", "CIS06", "CIS07", "CIS08", "CIS09", "CIS10", "CIS11", "CIS12", "CIS13", "CIS14", "CIS15"};
     copy(values[0], header_capacity, tones[c.sound]);
     copy(values[3], header_capacity, scales[c.scale]);
@@ -50,10 +50,10 @@ inline void display(DisplayState& state, const Input& input, Frame& frame) {
     // and flicks to 1 and back on a press), so releases are never acted on: once
     // started, the line wanders on until the next note restarts it.
     const NoteEvents events = state.notes.update(input);
-    const bool fresh = state.serial_known && input.note_serial != state.serial;
-    state.serial = input.note_serial;
+    const bool fresh = state.serial_known && input.noteSerial() != state.serial;
+    state.serial = input.noteSerial();
     state.serial_known = 1;
-    const i32 dt = clamp(input.elapsed, 0, 1024);
+    const i32 dt = clamp(input.elapsed(), 0, 1024);
     const u32 frames = static_cast<u32>(dt) * 44100u >> 10;
     const bool restart = events.hold_started || (fresh && (!state.playing || state.quiet >= 44100u));
     if (fresh) state.quiet = 0;
@@ -87,7 +87,7 @@ inline void display(DisplayState& state, const Input& input, Frame& frame) {
 
     // Rings for the octaves in reach, and the scale's places on them.
     for (u32 ring = 0; ring < 4; ++ring) {
-        if (ring < c.octaves) place(frame, panel::ring0 + ring, panel::centre_x * unit, panel::centre_y * unit, unit, panel::shade_ring, stroke);
+        if (ring < c.octaves) place(frame, panel::ring0 + ring, panel::centre_x * unit, panel::centre_y * unit, unit, panel::shade_ring, opxy::draw::Paint::stroke);
         else hide(frame, panel::ring0 + ring);
         for (u32 s = 0; s < 12; ++s) {
             const u32 n = panel::dot0_0 + ring * 12 + s;
@@ -95,7 +95,7 @@ inline void display(DisplayState& state, const Input& input, Frame& frame) {
             bool lit = false;
             for (u32 k = 0; k < journey::scale_size[c.scale]; ++k) lit = lit || journey::scale_notes[c.scale][k] == s;
             place(frame, n, panel::place_x[ring][s], panel::place_y[ring][s], lit ? unit : unit / 2,
-                  lit ? panel::shade_lit : panel::shade_dim, stroke);
+                  lit ? panel::shade_lit : panel::shade_dim, opxy::draw::Paint::stroke);
         }
     }
 
@@ -121,15 +121,15 @@ inline void display(DisplayState& state, const Input& input, Frame& frame) {
             }
         }
         const u32 shade = k == 0 ? panel::shade_grey0 : panel::shade_grey0 + k;
-        place(frame, n, x, y, unit, shade > panel::shade_grey4 ? panel::shade_grey4 : shade, fill_and_stroke);
+        place(frame, n, x, y, unit, shade > panel::shade_grey4 ? panel::shade_grey4 : shade, opxy::draw::Paint::fill_and_stroke);
     }
     // The sun's halo swells for a moment as each note sounds.
     const i32 swell = since < 8820u ? static_cast<i32>(8820u - since) * 600 / 8820 : 0;   // 0.2 s
-    place(frame, panel::halo, panel::centre_x * unit, panel::centre_y * unit, unit + swell, panel::shade_grey2, stroke);
+    place(frame, panel::halo, panel::centre_x * unit, panel::centre_y * unit, unit + swell, panel::shade_grey2, opxy::draw::Paint::stroke);
 
     // The sun brightens and grows while a key is held.
     place(frame, panel::sun, panel::centre_x * unit, panel::centre_y * unit, state.playing ? unit + unit / 4 : unit,
-          panel::shade_grey0, fill_and_stroke);
+          panel::shade_grey0, opxy::draw::Paint::fill_and_stroke);
     for (u32 k = 0; k < 3; ++k) hide(frame, panel::ripple0 + k);
 
 }

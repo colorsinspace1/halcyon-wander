@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 
 // The line a held key follows, shared by the sound (engine.cpp) and the screen
 // (display.cpp): the same "random" recipe from the same start, on the same clock,

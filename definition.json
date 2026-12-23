@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "hwander",
   "name": "Halcyon Wander",
   "parameters": [
@@ -10,24 +10,71 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "CIS 1",
-          "CIS 2",
-          "CIS 3",
-          "CIS 4",
-          "CIS 5",
-          "CIS 6",
-          "CIS 7",
-          "CIS 8",
-          "CIS 9",
-          "CIS 10",
-          "CIS 11",
-          "CIS 12",
-          "CIS 13",
-          "CIS 14",
-          "CIS 15"
+          {
+            "id": "cis1",
+            "label": "CIS 1"
+          },
+          {
+            "id": "cis2",
+            "label": "CIS 2"
+          },
+          {
+            "id": "cis3",
+            "label": "CIS 3"
+          },
+          {
+            "id": "cis4",
+            "label": "CIS 4"
+          },
+          {
+            "id": "cis5",
+            "label": "CIS 5"
+          },
+          {
+            "id": "cis6",
+            "label": "CIS 6"
+          },
+          {
+            "id": "cis7",
+            "label": "CIS 7"
+          },
+          {
+            "id": "cis8",
+            "label": "CIS 8"
+          },
+          {
+            "id": "cis9",
+            "label": "CIS 9"
+          },
+          {
+            "id": "cis10",
+            "label": "CIS 10"
+          },
+          {
+            "id": "cis11",
+            "label": "CIS 11"
+          },
+          {
+            "id": "cis12",
+            "label": "CIS 12"
+          },
+          {
+            "id": "cis13",
+            "label": "CIS 13"
+          },
+          {
+            "id": "cis14",
+            "label": "CIS 14"
+          },
+          {
+            "id": "cis15",
+            "label": "CIS 15"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 0,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "rate",
@@ -38,7 +85,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "chance",
@@ -49,7 +98,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "scale",
@@ -58,17 +109,43 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "minor",
-          "dorian",
-          "harm min",
-          "phrygian",
-          "lydian",
-          "major",
-          "maj pent",
-          "min pent"
+          {
+            "id": "minor",
+            "label": "minor"
+          },
+          {
+            "id": "dorian",
+            "label": "dorian"
+          },
+          {
+            "id": "harmMin",
+            "label": "harm min"
+          },
+          {
+            "id": "phrygian",
+            "label": "phrygian"
+          },
+          {
+            "id": "lydian",
+            "label": "lydian"
+          },
+          {
+            "id": "major",
+            "label": "major"
+          },
+          {
+            "id": "majPent",
+            "label": "maj pent"
+          },
+          {
+            "id": "minPent",
+            "label": "min pent"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 3,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "dejavu",
@@ -79,8 +156,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 0
+      "control": 0,
+      "slot": 4,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "length",
@@ -89,26 +168,76 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "1",
-          "2",
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "8",
-          "9",
-          "10",
-          "11",
-          "12",
-          "13",
-          "14",
-          "15",
-          "16"
+          {
+            "id": "choice0",
+            "label": "1"
+          },
+          {
+            "id": "choice1",
+            "label": "2"
+          },
+          {
+            "id": "choice2",
+            "label": "3"
+          },
+          {
+            "id": "choice3",
+            "label": "4"
+          },
+          {
+            "id": "choice4",
+            "label": "5"
+          },
+          {
+            "id": "choice5",
+            "label": "6"
+          },
+          {
+            "id": "choice6",
+            "label": "7"
+          },
+          {
+            "id": "choice7",
+            "label": "8"
+          },
+          {
+            "id": "choice8",
+            "label": "9"
+          },
+          {
+            "id": "choice9",
+            "label": "10"
+          },
+          {
+            "id": "choice10",
+            "label": "11"
+          },
+          {
+            "id": "choice11",
+            "label": "12"
+          },
+          {
+            "id": "choice12",
+            "label": "13"
+          },
+          {
+            "id": "choice13",
+            "label": "14"
+          },
+          {
+            "id": "choice14",
+            "label": "15"
+          },
+          {
+            "id": "choice15",
+            "label": "16"
+          }
         ]
       },
-      "display": "enum",
-      "control": 1
+      "control": 1,
+      "slot": 5,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "spread",
@@ -117,14 +246,28 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "1 oct",
-          "2 oct",
-          "3 oct",
-          "4 oct"
+          {
+            "id": "choice0",
+            "label": "1 oct"
+          },
+          {
+            "id": "choice1",
+            "label": "2 oct"
+          },
+          {
+            "id": "choice2",
+            "label": "3 oct"
+          },
+          {
+            "id": "choice3",
+            "label": "4 oct"
+          }
         ]
       },
-      "display": "enum",
-      "control": 2
+      "control": 2,
+      "slot": 6,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "jitter",
@@ -135,8 +278,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 3
+      "control": 3,
+      "slot": 7,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {},
@@ -156,5 +301,97 @@
       "palette": 9
     }
   },
-  "press": "page"
+  "press": "page",
+  "savedOrder": {
+    "parameters": [
+      [
+        "sound",
+        false,
+        [
+          "cis1",
+          "cis2",
+          "cis3",
+          "cis4",
+          "cis5",
+          "cis6",
+          "cis7",
+          "cis8",
+          "cis9",
+          "cis10",
+          "cis11",
+          "cis12",
+          "cis13",
+          "cis14",
+          "cis15"
+        ]
+      ],
+      [
+        "rate",
+        false,
+        []
+      ],
+      [
+        "chance",
+        false,
+        []
+      ],
+      [
+        "scale",
+        false,
+        [
+          "minor",
+          "dorian",
+          "harmMin",
+          "phrygian",
+          "lydian",
+          "major",
+          "majPent",
+          "minPent"
+        ]
+      ],
+      [
+        "dejavu",
+        false,
+        []
+      ],
+      [
+        "length",
+        false,
+        [
+          "choice0",
+          "choice1",
+          "choice2",
+          "choice3",
+          "choice4",
+          "choice5",
+          "choice6",
+          "choice7",
+          "choice8",
+          "choice9",
+          "choice10",
+          "choice11",
+          "choice12",
+          "choice13",
+          "choice14",
+          "choice15"
+        ]
+      ],
+      [
+        "spread",
+        false,
+        [
+          "choice0",
+          "choice1",
+          "choice2",
+          "choice3"
+        ]
+      ],
+      [
+        "jitter",
+        false,
+        []
+      ]
+    ],
+    "shift": []
+  }
 }

@@ -20,7 +20,7 @@ int main() {
             in.note_serial = serial; in.held_notes = held ? 1 : 0; in.note_off_serial = offs;
             for (int i = 0; i < 8; ++i) in.slots[i] = static_cast<opxy::i32>(c[i] * 2147483647.0);
             for (int i = 0; i < 4; ++i) { in.shown[i] = static_cast<opxy::u8>(page ? i + 4 : i); in.parameters[i] = in.slots[in.shown[i]]; }
-            hwander::display(state, in, frame);
+            hwander::display(state, opxy::SynthScreenInput{in, false, {}, {}, {}}, frame);
         }
         if (!opxy::draw::valid(frame)) { std::fprintf(stderr, "invalid frame\n"); return 1; }
         std::printf("%s{\"nodes\":[", first ? "" : ","); first = false;

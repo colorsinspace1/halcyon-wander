@@ -1,6 +1,6 @@
 #pragma once
 // Written by tools/make_panel.py: the artwork's node indices and ring positions.
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 namespace hwander { namespace panel {
 const unsigned bar0 = 0;
 const unsigned ring0 = 8;
